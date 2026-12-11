@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="game-title">WHEN THE MOUNTAIN CALLS</div>
+  <div class="hud">
+    <span>SEED <b id="seed">—</b></span>
+    <span>TURN <b id="turn">0</b></span>
+    <span>HP <b id="hp">12 / 12</b></span>
+    <span id="phase">TITLE</span>
+  </div>
+</header>
+<main>
+  <div class="map-wrap">
+    <canvas id="map" width="810" height="600" aria-label="The mountain pass, drawn in ASCII. You are @."></canvas>
+    <div id="encounter" class="overlay hidden"></div>
+    <div id="outcome" class="overlay hidden"></div>
+    <div id="title-screen" class="overlay hidden">
+      <div class="title-card">
+        <h1>WHEN THE MOUNTAIN CALLS</h1>
+        <p class="tagline">An original ASCII roguelike. Nine regions, one @, one quest — and a pass that changes behind you.</p>
+        <p id="title-quest" class="title-quest"></p>
+        <label class="seed-row">Seed <input id="seed-input" value="MTN-7741" maxlength="24" spellcheck="false"></label>
+        <button id="begin-btn">Begin the climb</button>
+        <p class="controls-line">Arrows / WASD move &middot; . wait &middot; E use a herb &middot; R ring the bell &middot; 1&ndash;4 answer an encounter &middot; click a tile to walk there</p>
+        <p class="credits-line">An original ASCII roguelike &middot; art &amp; code: original, no external assets &middot; made for make.fun</p>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <section>
+      <h2>REGION</h2>
+      <div id="region" class="big">1 — Trailhead</div>
+    </section>
+    <section>
+      <h2>QUEST</h2>
+      <div id="quest-name" class="big">—</div>
+      <div id="quest-goal" class="dim"></div>
+      <div id="quest-state"></div>
+    </section>
+    <section>
+      <h2>CLUE</h2>
+      <div id="clue" class="missing">Not yet found — find the old signpost (?) in the Pinewood (Region 2).</div>
+    </section>
+    <section>
+      <h2>GEAR</h2>
+      <div id="gear"></div>
+    </section>
+    <section class="log-sec">
+      <h2>LOG</h2>
+      <div id="log"></div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <div class="controls">Move: arrows / WASD &middot; Wait: . &middot; Use herb: E &middot; Ring bell: R &middot; Encounter: 1&ndash;4 &middot; Click a tile to walk &middot; Click the bell to ring it</div>
+  <div class="credits">When the Mountain Calls — an original ASCII roguelike &middot; art &amp; code: original, no external assets &middot; made for make.fun</div>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
